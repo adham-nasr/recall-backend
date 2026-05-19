@@ -1,16 +1,16 @@
-import db from "./db.js";
-
+import { Data } from "../models/data.js";
 
 export const fetchAllData = async ()=>{
-    return await db.collection('data').find().toArray();
+    return await Data.find({})
+    // return await db.collection('data').find().toArray();
 }
 
 export const fetchProblemsByCategory = async (category:string)=>{
-    return await db.collection("data").find({category:category},{projection:{_id:0,problems:1}}).toArray();
+    return await Data.find({category:category}).select("problems -_id");
 }
 
 export const fetchCategories = ()=>{
-    return db.collection('data').aggregate(
+    return Data.aggregate(
         [
             {
                 $project:{
@@ -21,11 +21,11 @@ export const fetchCategories = ()=>{
                 }
             }
         ]
-    ).toArray();
+    );
 }
 
 export const fetchAllProblems = async ()=>{
-    return await db.collection('data').aggregate(
+    return await Data.aggregate(
         [
             {
                 $project:{problems:1}
@@ -43,5 +43,5 @@ export const fetchAllProblems = async ()=>{
                 $project:{_id:0,problems:"$items"}
             }
         ]
-    ).toArray();
+    );
 }
