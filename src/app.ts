@@ -11,6 +11,7 @@ app.use(express.json())
 app.use('/api/attempts',attemptRoute)
 app.use('/api/data',problemsRoute)
 app.use('/auth',authRoute)
+app.use('/ping', (req:Request , res:Response , next:NextFunction) =>{res.status(200).json({message:"pong"})})
 
 // accumalted errors
 
