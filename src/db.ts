@@ -4,7 +4,7 @@ const url = "mongodb://localhost:27017";
 
 export const connectDb =  async () => {
     try {
-        await mongoose.connect(url,{dbName:"recall"});
+        await mongoose.connect(url,{dbName:"trial"});
     }catch(e){
         console.log(e)
         process.exit(-1)

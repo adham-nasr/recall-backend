@@ -1,47 +1,35 @@
-import { Data } from "../models/data.js";
+import { Category, Problem } from "../models/data.js";
 
 export const fetchAllData = async ()=>{
-    return await Data.find({})
-    // return await db.collection('data').find().toArray();
+    return await Problem.aggregate([
+        {
+            $lookup:{
+                from:'category',
+                localField:'category_id',
+                foreignField:'_id',
+                as:"category"
+            }
+        }
+    ])
 }
 
-export const fetchProblemsByCategory = async (category:string)=>{
-    return await Data.find({category:category}).select("problems -_id");
+export const fetchProblemsByCategory = async (category_id:string)=>{
+    return await Problem.find({category_id:category_id});
 }
 
 export const fetchCategories = ()=>{
-    return Data.aggregate(
-        [
-            {
-                $project:{
-                    category:1,
-                    _id:0,
-                    id:1,
-                    size:{$size:"$problems"}
-                }
-            }
-        ]
-    );
+   return Category.find({})
 }
 
 export const fetchAllProblems = async ()=>{
-    return await Data.aggregate(
-        [
-            {
-                $project:{problems:1}
-            },
-            {
-                $unwind:"$problems"
-            },
-            {
-                $group:{
-                    _id: null,
-                    items: {$push:"$problems"}
-                }
-            },
-            {
-                $project:{_id:0,problems:"$items"}
+        return await Problem.aggregate([
+        {
+            $lookup:{
+                from:'category',
+                localField:'category_id',
+                foreignField:'_id',
+                as:"category"
             }
-        ]
-    );
+        },
+    ])
 }
