@@ -12,6 +12,8 @@
       "dest": "api/index.ts"
     }
   ],
+  "buildCommand": "npm run build -- --force",
+  "installCommand": "npm ci --no-cache",
   "env": {
     "NODE_ENV": "production"
   }
