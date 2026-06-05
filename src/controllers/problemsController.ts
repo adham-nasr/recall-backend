@@ -1,20 +1,19 @@
 import type {  Request, Response, NextFunction } from 'express';
 import { fetchAllData , fetchAllProblems, fetchCategories, fetchProblemsByCategory } from '../repositories/problemRepository.js';
-import { Data } from '../models/data.js';
 export const getAllData = async (request:Request , response:Response , next:NextFunction)=>{
     const data= await fetchAllData()
     console.log("Data  ::::: ")
     console.log(data)
-    let temp:any = {}
-    for(let entry of data)
-    {
-        temp[entry.category] = {
-            "id":entry.id,
-            "size":entry.problems.length,
-            "problems":entry.problems
-        }
-    }
-    response.status(200).json(temp)
+    // let temp:any = {}
+    // for(let entry of data)
+    // {
+    //     temp[entry.category] = {
+    //         "id":entry.id,
+    //         "size":entry.problems.length,
+    //         "problems":entry.problems
+    //     }
+    // }
+    response.status(200).json(data)
 }
 
 
