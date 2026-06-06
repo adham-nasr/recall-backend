@@ -1,5 +1,5 @@
 import process from 'node:process'
-
+process.loadEnvFile()
 export const config ={
     port:process.env.PORT || 3003,
     dbUrl:process.env.DB_URL!,
