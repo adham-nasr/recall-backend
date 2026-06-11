@@ -13,3 +13,7 @@ export interface JwtPayload {
 export interface AuthenticationRequest extends Request{
     userPayload?:JwtPayload
 }
+
+export interface OptionalAuthRequest extends Request{
+    userPayload?:JwtPayload|null
+}
